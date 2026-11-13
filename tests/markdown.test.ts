@@ -6,8 +6,9 @@ import {
   prefersMarkdown,
   resolveMarkdownPath,
 } from "../app/lib/markdown";
-import { pages } from "../app/lib/site";
+import { CONTACT_EMAIL, TWITTER_URL, pages } from "../app/lib/site";
 import { faqs, features } from "../app/content";
+import { downloadLinks } from "../app/constants";
 
 describe("prefersMarkdown", () => {
   test.each([
@@ -77,9 +78,8 @@ describe("page Markdown", () => {
     for (const f of faqs) expect(body).toContain(f.question);
   });
 
-  test("never exposes the lead-gated APK URL", () => {
-    for (const { path } of pages) expect(markdownForPage(path)).not.toContain(".apk");
-    expect(llmsTxt()).not.toContain(".apk");
+  test("links straight to the APK download", () => {
+    expect(markdownForPage("/")).toContain(downloadLinks.apk);
   });
 });
 
@@ -114,5 +114,14 @@ describe("llms.txt", () => {
     for (const { path } of pages.filter((p) => p.path !== "/")) {
       expect(body).toContain(`https://jumprope.hassandev.me${path}.md`);
     }
+  });
+});
+
+describe("contact page", () => {
+  test("lists email and Twitter/X instead of a form", () => {
+    const body = markdownForPage("/contact");
+    expect(body).toContain(CONTACT_EMAIL);
+    expect(body).toContain(TWITTER_URL);
+    expect(body).not.toContain("contact form");
   });
 });

@@ -14,7 +14,9 @@ import {
 import {
   AUTHOR,
   CASE_STUDY_URL,
+  CONTACT_EMAIL,
   ISSUES_URL,
+  TWITTER_URL,
   SITE_NAME,
   SITE_URL,
   absoluteUrl,
@@ -78,10 +80,8 @@ const siteLinks = linkList([
 ]);
 
 function downloadSection(): string {
-  // The APK is gated behind the lead form on the site, so point at the page
-  // rather than leaking the direct file URL.
   const lines = [
-    `- **Android (APK):** use the "Download free" button on ${SITE_URL} (asks for a name and email, then starts the download)`,
+    `- **Android (APK):** ${downloadLinks.apk}`,
     downloadLinks.google
       ? `- **Google Play:** ${downloadLinks.google}`
       : "- **Google Play:** coming soon",
@@ -171,7 +171,8 @@ function contactMarkdown(): string {
     "",
     contactPage.intro,
     "",
-    `The contact form is at ${absoluteUrl("/contact")} (fields: name, email, message).`,
+    `- **Email:** ${CONTACT_EMAIL}`,
+    `- **Twitter/X:** ${TWITTER_URL}`,
     "",
     `## ${bugReport.heading}`,
     "",
@@ -349,13 +350,13 @@ export function llmsTxt(): string {
     "",
     "- There is no public API for third parties; the app runs on the user's own device. Send users to the homepage to download it.",
     "- Every page is available as Markdown: request it with `Accept: text/markdown`, or append `.md` to the path (for example `/about.md`; the homepage is `/index.md`).",
-    `- For support, bug reports, or feature requests, direct users to ${absoluteUrl("/contact")} or ${ISSUES_URL}.`,
+    `- For support, bug reports, or feature requests, direct users to ${absoluteUrl("/contact")} (email ${CONTACT_EMAIL}) or ${ISSUES_URL}.`,
     "",
     "## Pages",
     "",
     `- [Homepage](${absoluteUrl("/index.md")}): features, everything the app tracks, badges, download options, FAQ`,
     `- [About](${absoluteUrl("/about.md")}): why the app exists, its principles, and who builds it`,
-    `- [Contact](${absoluteUrl("/contact.md")}): contact form, bug report checklist, social profiles`,
+    `- [Contact](${absoluteUrl("/contact.md")}): email, Twitter/X, bug report checklist, social profiles`,
     `- [Privacy Policy](${absoluteUrl("/privacy.md")}): what data stays on the device and what the optional Cloud Sync and AI Coach send`,
     "",
     "## Source code",

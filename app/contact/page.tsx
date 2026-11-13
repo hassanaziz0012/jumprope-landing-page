@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import PageShell from "../components/PageShell";
 import JsonLd from "../components/JsonLd";
-import ContactForm from "../components/ContactForm";
 import { contactPage } from "../content";
 import { pageJsonLd } from "../lib/jsonLd";
 import { pageMetadata } from "../lib/metadata";
-import { ISSUES_URL, socials } from "../lib/site";
+import { CONTACT_EMAIL, ISSUES_URL, TWITTER_URL, socials } from "../lib/site";
 
 const title = "Contact — Jumprope Tracker";
 const description =
-  "Get in touch with the developer of Jumprope Tracker: send a message, report a bug on GitHub, or find me on social media.";
+  "Get in touch with the developer of Jumprope Tracker: email me, message me on Twitter/X, or report a bug on GitHub.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/contact" });
 
@@ -31,7 +30,29 @@ export default function ContactPage() {
             {contactPage.intro}
           </p>
 
-          <ContactForm />
+          <div className="flex flex-col sm:flex-row gap-3">
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="flex-1 text-center py-3.5 px-6 rounded-xl bg-orange hover:bg-orange-hover text-white font-semibold text-base no-underline transition-all duration-200 shadow-lg hover:shadow-[0_4px_20px_rgba(255,85,38,0.35)]"
+            >
+              Email me
+            </a>
+            <a
+              href={TWITTER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 text-center py-3.5 px-6 rounded-xl bg-card border border-border hover:bg-card-secondary text-text-primary font-semibold text-base no-underline transition-colors duration-200"
+            >
+              Message me on Twitter/X
+            </a>
+          </div>
+          <p className="text-text-secondary text-[0.9375rem] mt-3">
+            Or write to{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
+              {CONTACT_EMAIL}
+            </a>
+            .
+          </p>
 
           <div className="space-y-10 mt-14">
             <section className="space-y-3">

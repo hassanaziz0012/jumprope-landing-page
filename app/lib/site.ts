@@ -19,10 +19,12 @@ export const AUTHOR = {
 
 export const CASE_STUDY_URL = "https://www.hassandev.me/work/jumprope-tracker";
 export const ISSUES_URL = `${GITHUB_REPO_URL}/issues`;
+export const CONTACT_EMAIL = "hassanaziz0012@gmail.com";
+export const TWITTER_URL = "https://x.com/nothassanaziz";
 
 export const socials = [
   { label: "GitHub", href: "https://github.com/hassanaziz0012" },
-  { label: "Twitter/X", href: "https://x.com/nothassanaziz" },
+  { label: "Twitter/X", href: TWITTER_URL },
   { label: "YouTube", href: "https://youtube.com/@itshassanaziz" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/hassan-aziz-web" },
 ];
@@ -32,7 +34,7 @@ export const socials = [
 export const pages = [
   { path: "/", title: SITE_NAME, lastModified: "2026-10-30" },
   { path: "/about", title: "About", lastModified: "2026-10-30" },
-  { path: "/contact", title: "Contact", lastModified: "2026-10-30" },
+  { path: "/contact", title: "Contact", lastModified: "2026-11-13" },
   { path: "/privacy", title: "Privacy Policy", lastModified: "2026-04-07" },
 ] as const;
 

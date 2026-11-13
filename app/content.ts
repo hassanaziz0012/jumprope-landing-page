@@ -198,7 +198,7 @@ export const aboutPage = {
 export const contactPage = {
   headline: "Contact",
   intro:
-    "Questions, feedback, a feature idea, or just want to share your latest streak? Send me a message using the form below. Jumprope Tracker is a solo project, so every message comes straight to me, and I read all of them.",
+    "Questions, feedback, a feature idea, or just want to share your latest streak? Email me or send me a message on Twitter/X. Jumprope Tracker is a solo project, so every message comes straight to me, and I read all of them.",
   bugReport: {
     heading: "Reporting a bug",
     intro:
