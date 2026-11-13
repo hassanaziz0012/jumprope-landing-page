@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jumprope-landing-page",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Self-reference binding OpenNext uses for caching.
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "jumprope-landing-page"
+    }
+  ],
+  "images": {
+    // next/image optimization via Cloudflare Images (free tier: 5,000 unique transforms/month).
+    "binding": "IMAGES"
+  },
+  "routes": [
+    { "pattern": "jumprope.hassandev.me", "custom_domain": true }
+  ],
+  "workers_dev": false
+}

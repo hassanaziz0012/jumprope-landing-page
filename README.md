@@ -24,10 +24,13 @@ A premium, dark-themed landing page for the **Jumprope Tracker** app.
 
 ## 📦 Deployment
 
-The easiest way to deploy is via [Vercel](https://vercel.com/new).
+Hosted on Cloudflare Workers (free plan) at https://jumprope.hassandev.me, using the [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare). Config lives in `wrangler.jsonc`.
+
+Deploying needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the environment:
 
 ```bash
-npm run build
+bun run preview   # build and run the Worker locally
+bun run deploy    # build and deploy to Cloudflare
 ```
 
 ---
