@@ -27,41 +27,6 @@ import {
 const API_REPO_URL = "https://github.com/hassanaziz0012/jumprope-api";
 const LANDING_REPO_URL = "https://github.com/hassanaziz0012/jumprope-landing-page";
 
-// ── Content negotiation ──────────────────────────────
-
-const MARKDOWN_TYPES = ["text/markdown", "text/x-markdown"];
-
-/**
- * True when the Accept header ranks Markdown at least as high as HTML.
- * Wildcards (`*\/*`, `text/*`) never select Markdown on their own, so browsers
- * and generic clients keep getting HTML.
- */
-export function prefersMarkdown(accept: string | null | undefined): boolean {
-  if (!accept) return false;
-
-  let markdownQ = 0;
-  let htmlQ = 0;
-  for (const part of accept.split(",")) {
-    const [rawType, ...params] = part.trim().toLowerCase().split(";");
-    const type = rawType.trim();
-    const qParam = params.map((p) => p.trim()).find((p) => p.startsWith("q="));
-    const q = qParam ? Number.parseFloat(qParam.slice(2)) : 1;
-    if (Number.isNaN(q)) continue;
-
-    if (MARKDOWN_TYPES.includes(type)) markdownQ = Math.max(markdownQ, q);
-    else if (type === "text/html") htmlQ = Math.max(htmlQ, q);
-  }
-  return markdownQ > 0 && markdownQ >= htmlQ;
-}
-
-/** Maps a request path to a page path, accepting `/about.md` and `/index.md` forms. */
-export function resolveMarkdownPath(pathname: string): PagePath | null {
-  let path = pathname.replace(/\/+$/, "") || "/";
-  if (path.endsWith(".md")) path = path.slice(0, -3);
-  if (path === "/index") path = "/";
-  return path in pageMarkdown ? (path as PagePath) : null;
-}
-
 // ── Pages ────────────────────────────────────────────
 
 const md = (lines: (string | false)[]) =>
@@ -296,6 +261,7 @@ function privacyMarkdown(): string {
   ]);
 }
 
+// Each page is also written as a static .md file at build time (scripts/export-markdown.ts)
 const pageMarkdown: Record<PagePath, () => string> = {
   "/": homeMarkdown,
   "/about": aboutMarkdown,
@@ -303,20 +269,10 @@ const pageMarkdown: Record<PagePath, () => string> = {
   "/privacy": privacyMarkdown,
 };
 
+export const markdownPagePaths = Object.keys(pageMarkdown) as PagePath[];
+
 export function markdownForPage(path: PagePath): string {
   return pageMarkdown[path]();
-}
-
-export function notFoundMarkdown(pathname: string): string {
-  return md([
-    "# 404: Page not found",
-    "",
-    `There is no page at \`${pathname}\` on ${SITE_NAME}. It may have moved, or the link may be wrong.`,
-    "",
-    "Try one of these instead:",
-    "",
-    siteLinks,
-  ]);
 }
 
 // ── llms.txt (https://llmstxt.org) ───────────────────
@@ -349,7 +305,7 @@ export function llmsTxt(): string {
     "## How agents should use this site",
     "",
     "- There is no public API for third parties; the app runs on the user's own device. Send users to the homepage to download it.",
-    "- Every page is available as Markdown: request it with `Accept: text/markdown`, or append `.md` to the path (for example `/about.md`; the homepage is `/index.md`).",
+    "- Every page is available as Markdown: append `.md` to the path (for example `/about.md`; the homepage is `/index.md`).",
     `- For support, bug reports, or feature requests, direct users to ${absoluteUrl("/contact")} (email ${CONTACT_EMAIL}) or ${ISSUES_URL}.`,
     "",
     "## Pages",

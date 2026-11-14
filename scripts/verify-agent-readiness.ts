@@ -13,9 +13,6 @@ function check(label: string, ok: boolean, detail = "") {
   if (!ok) failures++;
 }
 
-const varies = (res: Response) =>
-  (res.headers.get("vary") ?? "").split(",").some((v) => v.trim().toLowerCase() === "accept");
-
 const bypass = process.env.VERCEL_PROTECTION_BYPASS;
 
 const get = (path: string, accept?: string) =>
@@ -54,24 +51,17 @@ for (const path of pagePaths) {
     check("/ JSON-LD has SoftwareApplication + Person", types.includes("SoftwareApplication") && types.includes("Person"), types.join(","));
   }
 
-  const md = await get(path, "text/markdown");
-  const mdBody = await md.text();
-  check(`${path} Markdown 200`, md.status === 200, String(md.status));
-  check(`${path} Markdown content-type`, md.headers.get("content-type")?.startsWith("text/markdown") ?? false, md.headers.get("content-type") ?? "");
-  check(`${path} Markdown Vary: Accept`, varies(md));
-  check(`${path} Markdown body`, mdBody.startsWith("# ") && mdBody.length > 500);
-
+  // The site is a static export, so Markdown lives at .md paths (no Accept-header negotiation)
   const mdPath = path === "/" ? "/index.md" : `${path}.md`;
-  const alt = await get(mdPath);
-  check(`${mdPath} serves Markdown`, alt.status === 200 && (alt.headers.get("content-type")?.startsWith("text/markdown") ?? false));
+  const md = await get(mdPath);
+  const mdBody = await md.text();
+  check(`${mdPath} Markdown 200`, md.status === 200, String(md.status));
+  check(`${mdPath} Markdown content-type`, md.headers.get("content-type")?.startsWith("text/markdown") ?? false, md.headers.get("content-type") ?? "");
+  check(`${mdPath} Markdown body`, mdBody.startsWith("# ") && mdBody.length > 500);
+  check(`${mdPath} not indexed`, (md.headers.get("x-robots-tag") ?? "").includes("noindex"));
 }
 
 const missing = `/__verify-404-${Date.now()}`;
-const nfMd = await get(missing, "text/markdown");
-const nfBody = await nfMd.text();
-check("404 Markdown status", nfMd.status === 404, String(nfMd.status));
-check("404 Markdown content-type", nfMd.headers.get("content-type")?.startsWith("text/markdown") ?? false);
-check("404 Markdown body links to llms.txt", nfBody.length >= 20 && nfBody.includes("/llms.txt"));
 const nfHtml = await get(missing, "text/html");
 check("404 HTML status", nfHtml.status === 404, String(nfHtml.status));
 
@@ -89,8 +79,8 @@ const rb = await (await get("/robots.txt")).text();
 check("robots.txt references sitemap", rb.includes(`Sitemap: ${SITE}/sitemap.xml`));
 
 for (const asset of ["/images/icon.png", "/images/project-main-thumbnail.png"]) {
-  const res = await get(asset, "text/markdown");
-  check(`${asset} still served (even to Markdown clients)`, res.status === 200 && (res.headers.get("content-type") ?? "").startsWith("image/"));
+  const res = await get(asset);
+  check(`${asset} served`, res.status === 200 && (res.headers.get("content-type") ?? "").startsWith("image/"));
 }
 
 console.log(failures ? `\n${failures} check(s) failed` : "\nAll checks passed");

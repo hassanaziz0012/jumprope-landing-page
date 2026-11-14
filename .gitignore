@@ -44,3 +44,6 @@ next-env.d.ts
 .open-next
 .wrangler
 .dev.vars*
+
+# prebuilt image sizes (scripts/build-images.ts)
+/public/_img/

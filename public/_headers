@@ -1,0 +1,13 @@
+# Cache and indexing headers for the static site (Cloudflare Workers static assets).
+
+# Hashed build output: the name changes when the content does
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Prebuilt image sizes (scripts/build-images.ts); names aren't hashed
+/_img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# Markdown copies of the pages are for agents; the HTML pages are the ones to index
+/*.md
+  X-Robots-Tag: noindex
