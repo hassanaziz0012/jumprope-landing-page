@@ -4,7 +4,7 @@ export const SITE_URL = "https://jumprope.hassandev.me";
 export const SITE_NAME = "Jumprope Tracker";
 export const HOME_TITLE = "Jumprope Tracker — Your Jump Rope Journey, Beautifully Tracked";
 export const SITE_DESCRIPTION =
-  "Log workouts, crush goals, and build unstoppable streaks — all offline, all on your device. Free, open-source jump rope tracking for Android & iOS.";
+  "Log workouts, crush goals, and build unstoppable streaks — offline-first, saved on your device. Free, open-source jump rope tracking for Android & iOS.";
 export const OG_IMAGE = {
   url: "/images/project-main-thumbnail.png",
   width: 1920,
@@ -32,10 +32,10 @@ export const socials = [
 // Every indexable page. Feeds the sitemap, llms.txt, and the Markdown proxy.
 // Bump lastModified when a page's content changes.
 export const pages = [
-  { path: "/", title: SITE_NAME, lastModified: "2026-10-30" },
-  { path: "/about", title: "About", lastModified: "2026-10-30" },
+  { path: "/", title: SITE_NAME, lastModified: "2026-12-18" },
+  { path: "/about", title: "About", lastModified: "2026-12-18" },
   { path: "/contact", title: "Contact", lastModified: "2026-11-13" },
-  { path: "/privacy", title: "Privacy Policy", lastModified: "2026-04-07" },
+  { path: "/privacy", title: "Privacy Policy", lastModified: "2026-12-18" },
 ] as const;
 
 export type PagePath = (typeof pages)[number]["path"];

@@ -5,12 +5,12 @@ export const hero = {
   tagline: "🔥 Track every jump. Build every streak.",
   headline: "Your Jump Rope Journey, Beautifully Tracked.",
   subheadline:
-    "Log workouts, crush goals, and build unstoppable streaks — all offline, all on your device.",
+    "Log workouts, crush goals, and build unstoppable streaks — offline-first, saved on your device.",
 };
 
 export const credibilityItems = [
   { icon: "✨", text: "100% Free" },
-  { icon: "📵", text: "Offline, no accounts, no subscriptions" },
+  { icon: "📵", text: "Offline-first, free account, no subscriptions" },
   { icon: "🔓", text: "Open source on GitHub" },
 ];
 
@@ -70,7 +70,7 @@ export const philosophyCards = [
   {
     icon: "📵",
     headline: "Offline First",
-    body: "All your data lives on your device. No cloud, no accounts, no subscriptions — ever.",
+    body: "Your workouts live on your device. A free account, optional cloud sync, and no subscriptions — ever.",
   },
   {
     icon: "🎯",
@@ -117,12 +117,12 @@ export const faqs = [
   {
     question: "Does it require an internet connection?",
     answer:
-      "No. The app is fully offline. All your data is stored locally on your device. We offer cloud-sync features, but those are optional.",
+      "Only to create or sign in to your free account, and for the optional cloud sync and AI features. Logging and tracking your workouts works offline, and your workouts are stored on your device.",
   },
   {
     question: "Is my data safe?",
     answer:
-      "The app is designed to work completely offline. Your data never leaves your device, unless you enable features like cloud sync or AI coach. Feel free to read our privacy policy if you want to learn more.",
+      "The app is offline-first. Your workouts stay on your device unless you turn on cloud sync. Your account details are stored on our server, AI features send data to the AI provider you choose, and crash reports go to Sentry. Read the privacy policy to learn more.",
   },
   {
     question: "What platforms does Jumprope Tracker support?",
@@ -137,7 +137,7 @@ export const faqs = [
   {
     question: "What is the AI Coach?",
     answer:
-      "The AI Coach is an in-app chat assistant that has access to your workout history, goals, and streaks. You can ask it for training advice, request a weekly digest, or even log a workout in plain English.",
+      "The AI Coach is an in-app chat assistant that has access to your workout history, goals, and streaks. You can ask it for training advice, request a weekly digest, or even log a workout in plain English. It works with Claude, ChatGPT, Gemini, Grok, or Groq using your own API key.",
   },
   {
     question: "What happens if I miss a day and break my streak?",
@@ -153,7 +153,7 @@ export const faqs = [
 
 export const finalCta = {
   headline: "Ready to jump?",
-  body: "Free. Offline. No accounts. Just you and your rope.",
+  body: "Free. Offline-first. No subscriptions. Just you and your rope.",
 };
 
 // ── About page ───────────────────────────────────────
@@ -173,7 +173,7 @@ export const aboutPage = {
     {
       heading: "What it stands for",
       paragraphs: [
-        "Offline first. Everything you log stays on your device. You don't need an account to use the app, and Cloud Sync and the AI Coach are strictly opt-in and off by default.",
+        "Offline first. What you log is saved on your device. You create a free account when you first open the app, and Cloud Sync and the AI Coach are opt-in and off by default.",
         "Minimal and focused. Jumprope Tracker does one thing, tracking jump rope training, and tries to do it exceptionally well. No feature bloat, no distractions.",
         "Delightful to use. Smooth animations and celebratory moments at every milestone. If logging a workout isn't satisfying, you won't stick with it, and neither would I.",
       ],

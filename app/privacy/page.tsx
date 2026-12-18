@@ -6,7 +6,7 @@ import { pageMetadata } from "../lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy — Jumprope Tracker",
   description:
-    "Jumprope Tracker works completely offline by default. Read what stays on your device and what the optional Cloud Sync and AI Coach features share.",
+    "Jumprope Tracker is offline-first. Read what stays on your device, what your account, Cloud Sync, and the AI Coach share, and how to delete your data.",
   path: "/privacy",
 });
 
