@@ -86,12 +86,12 @@ export default function PrivacyPolicy({ standalone = false }: { standalone?: boo
             <ul className="list-disc pl-5 space-y-1">
               <li>Your messages and the earlier messages in that conversation</li>
               <li>Synced data the coach looks up to answer you: workouts (including notes, heart rate, and calories), goals and progress, streaks and rest days, and chart data</li>
-              <li>Records of actions the coach proposed (like logging a workout), which can include your account ID</li>
+              <li>Records of actions the coach proposed (like logging a workout)</li>
             </ul>
             <p><strong className="text-text-primary">Heads up:</strong> your workout notes are plain text and are included. Avoid putting sensitive personal information in your notes if you plan to use the AI Coach. Your provider processes all of this according to their own privacy policy and terms. I don&apos;t control what they do with it.</p>
 
             <Sub className="text-sm font-semibold text-text-primary mt-4">Chat history and weekly digests</Sub>
-            <p>Your conversations (including the data the coach looked up) and your weekly digests are stored on my server with no automatic expiry. Server logs may also contain the coach&apos;s replies and the data it looked up. You can delete an individual chat from the menu on the chat screen. Weekly digests can&apos;t be deleted from inside the app yet &mdash; email me and I&apos;ll remove them.</p>
+            <p>Your conversations (including the data the coach looked up) and your weekly digests are stored on my server with no automatic expiry. Server logs record that requests happened and whether they failed, not your messages, the coach&apos;s replies, or your workout data. Web request logs kept by the hosting provider can include your account ID if you use app version 3.0.1 or older. You can delete an individual chat from the menu on the chat screen. Weekly digests can only be deleted by deleting all your data (see below), or you can email me and I&apos;ll remove them.</p>
 
             <Sub className="text-sm font-semibold text-text-primary mt-4">Turning it off</Sub>
             <p>You can turn AI off at any time in Settings, which locks the chat screen. It doesn&apos;t delete your chat history or the API key stored on my server, and the Weekly Digest screen can still send data to your provider if you tap Generate. To cut off access completely, delete your data or revoke the key with your provider.</p>
@@ -119,9 +119,9 @@ export default function PrivacyPolicy({ standalone = false }: { standalone?: boo
 
           <div className="space-y-3" id="delete-your-data">
             <Section className="text-base font-bold text-text-primary">9. Deleting your data</Section>
-            <p>In the app, go to <strong className="text-text-primary">Settings &rarr; Sync &rarr; Delete Data</strong>, while connected to the internet. This deletes your account from my server, along with your profile and API key, workouts, goals, rest days, charts, and AI conversations. It also signs you out; the workouts on your phone stay there.</p>
-            <p>It does <strong className="text-text-primary">not</strong> remove weekly digests, server logs, crash reports or AI reports held by Sentry, or anything your AI provider already received.</p>
-            <p>You can also email me at <a href={`mailto:${email}`} className="text-text-secondary hover:text-text-primary transition-colors duration-200 underline underline-offset-2 font-medium">{email}</a> from your account&apos;s email address to ask me to delete your account and data, including weekly digests &mdash; you don&apos;t need the app installed for that. Please do this too if you&apos;re not sure the in-app deletion went through.</p>
+            <p>In the app, go to <strong className="text-text-primary">Settings &rarr; Sync &rarr; Delete Data</strong>, while connected to the internet. This deletes your account from my server, along with your profile and API key, workouts, goals, rest days, charts, AI conversations, and weekly digests. It also signs you out; the workouts on your phone stay there.</p>
+            <p>It does <strong className="text-text-primary">not</strong> remove server logs, crash reports or AI reports held by Sentry, or anything your AI provider already received.</p>
+            <p>You can also email me at <a href={`mailto:${email}`} className="text-text-secondary hover:text-text-primary transition-colors duration-200 underline underline-offset-2 font-medium">{email}</a> from your account&apos;s email address to ask me to delete your account and data &mdash; you don&apos;t need the app installed for that. Please do this too if you&apos;re not sure the in-app deletion went through.</p>
           </div>
 
           <div className="space-y-3">

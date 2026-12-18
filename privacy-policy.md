@@ -68,13 +68,13 @@ My server sends the following to the provider you chose:
 
 * Your messages and the earlier messages in that conversation
 * Synced data the coach looks up to answer you: workouts (including notes, heart rate, and calories), goals and progress, streaks and rest days, and chart data
-* Records of actions the coach proposed (like logging a workout), which can include your account ID
+* Records of actions the coach proposed (like logging a workout)
 
 **Heads up:** your workout notes are plain text and are included. Avoid putting sensitive personal information in your notes if you plan to use the AI Coach. Your provider processes all of this according to their own privacy policy and terms. I don't control what they do with it.
 
 ## **Chat history and weekly digests**
 
-Your conversations (including the data the coach looked up) and your weekly digests are stored on my server with no automatic expiry. Server logs may also contain the coach's replies and the data it looked up. You can delete an individual chat from the menu on the chat screen. Weekly digests can't be deleted from inside the app yet — email me and I'll remove them.
+Your conversations (including the data the coach looked up) and your weekly digests are stored on my server with no automatic expiry. Server logs record that requests happened and whether they failed, not your messages, the coach's replies, or your workout data. Web request logs kept by the hosting provider can include your account ID if you use app version 3.0.1 or older. You can delete an individual chat from the menu on the chat screen. Weekly digests can only be deleted by deleting all your data (see below), or you can email me and I'll remove them.
 
 ## **Turning it off**
 
@@ -101,11 +101,11 @@ The app doesn't deliberately attach your name or email to crash reports. Crash d
 
 # **9\. Deleting your data**
 
-In the app, go to **Settings → Sync → Delete Data**, while connected to the internet. This deletes your account from my server, along with your profile and API key, workouts, goals, rest days, charts, and AI conversations. It also signs you out; the workouts on your phone stay there.
+In the app, go to **Settings → Sync → Delete Data**, while connected to the internet. This deletes your account from my server, along with your profile and API key, workouts, goals, rest days, charts, AI conversations, and weekly digests. It also signs you out; the workouts on your phone stay there.
 
-It does **not** remove weekly digests, server logs, crash reports or AI reports held by Sentry, or anything your AI provider already received.
+It does **not** remove server logs, crash reports or AI reports held by Sentry, or anything your AI provider already received.
 
-You can also email me at hassanaziz0012@gmail.com from your account's email address to ask me to delete your account and data, including weekly digests — you don't need the app installed for that. Please do this too if you're not sure the in-app deletion went through.
+You can also email me at hassanaziz0012@gmail.com from your account's email address to ask me to delete your account and data — you don't need the app installed for that. Please do this too if you're not sure the in-app deletion went through.
 
 # **10\. A note on third-party services**
 
