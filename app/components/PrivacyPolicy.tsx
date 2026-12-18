@@ -44,7 +44,7 @@ export default function PrivacyPolicy({ standalone = false }: { standalone?: boo
           <div className="space-y-3">
             <Section className="text-base font-bold text-text-primary">3. By default: your workouts stay on your phone</Section>
             <p>Everything you log &mdash; workouts, goals, streaks, charts, notes &mdash; is saved on your device. It isn&apos;t uploaded to my server unless you turn on Cloud Sync.</p>
-            <p>Streak reminders and weekly digest reminders are scheduled entirely on your device. No server is involved.</p>
+            <p>Streak reminders and weekly digest reminders are scheduled entirely on your device. No server is involved. From version 3.0.2, the digest reminder is only scheduled while AI is on.</p>
             <p>The social sharing and export features work the same way: they create an image or a file on your device. It goes nowhere unless you choose to send it yourself. Once you share it via WhatsApp, email, or any other app, what happens to it is up to that app, not this one.</p>
             <p>A few things do use the internet even with everything optional turned off: creating or signing in to your account, checking for app updates, and crash reporting. Also, your phone&apos;s own backup feature (such as Android&apos;s Google backup) may include the app&apos;s data.</p>
           </div>
@@ -64,7 +64,7 @@ export default function PrivacyPolicy({ standalone = false }: { standalone?: boo
               <li>Your goals, rest days, and custom charts</li>
             </ul>
             <p>Syncing happens when you turn it on, when you open the app, and when you tap Sync Now. It&apos;s currently one-way: the app uploads a copy but doesn&apos;t download it back onto a new phone.</p>
-            <p><strong className="text-text-primary">Heads up:</strong> turning Cloud Sync off stops new uploads, but it does <strong className="text-text-primary">not</strong> delete what&apos;s already on the server. Deleting a single workout, chart, or rest day on your phone doesn&apos;t remove the server copy either. To delete it, see &quot;Deleting your data&quot; below.</p>
+            <p><strong className="text-text-primary">Heads up:</strong> turning Cloud Sync off stops syncing, but it does <strong className="text-text-primary">not</strong> delete what&apos;s already on the server. From version 3.0.2, when you delete a workout, chart, or rest day on your phone, its server copy is removed the next time a sync succeeds. If you&apos;re offline or Cloud Sync is off, the app remembers the deletion and applies it when sync runs again. Version 3.0.1 and older don&apos;t remove server copies, and updating doesn&apos;t remove copies of things you had already deleted. Anything the AI Coach already looked up stays in your chat history. To delete everything, see &quot;Deleting your data&quot; below.</p>
 
             <Sub className="text-sm font-semibold text-text-primary mt-4">Where is it stored?</Sub>
             <p>Your account and synced data are stored on servers hosted by Vercel and NeonDB. These are reputable cloud infrastructure providers, but they operate under their own privacy policies and terms of service, which are outside my control.</p>
@@ -73,7 +73,7 @@ export default function PrivacyPolicy({ standalone = false }: { standalone?: boo
           <div className="space-y-3">
             <Section className="text-base font-bold text-text-primary">6. AI Training Coach (optional &mdash; off by default)</Section>
             <p>The AI Coach gives you personalized coaching, chat, and weekly digests based on your workout history. You pick the AI provider and supply your own API key: <strong className="text-text-primary">Claude</strong> (Anthropic), <strong className="text-text-primary">ChatGPT</strong> (OpenAI), <strong className="text-text-primary">Gemini</strong> (Google), <strong className="text-text-primary">Grok</strong> (xAI), or <strong className="text-text-primary">Groq</strong>.</p>
-            <p>When you turn AI on from Settings or the AI tab, you&apos;re told your training data will be sent to the provider you select, and you have to agree. You can also switch it on while creating your account.</p>
+            <p>When you turn AI on from Settings, the AI tab, or (from version 3.0.2) the Weekly Digest screen, you&apos;re told your training data will be sent to the provider you select, and you have to agree. You can also switch it on while creating your account.</p>
 
             <Sub className="text-sm font-semibold text-text-primary mt-4">Your API key</Sub>
             <p>Your key is saved on your phone, and it is also sent to my server and stored in my database so the server can call your provider for you. This happens when you save it, <strong className="text-text-primary">even if Cloud Sync is off</strong>, along with your name, email, and chosen model. It is encrypted in my database. The app doesn&apos;t add extra encryption to the copy on your phone, and as the person running the server I can technically access your key. I recommend using a separate key with a spending limit, which you can revoke at your provider at any time.</p>
@@ -94,7 +94,7 @@ export default function PrivacyPolicy({ standalone = false }: { standalone?: boo
             <p>Your conversations (including the data the coach looked up) and your weekly digests are stored on my server with no automatic expiry. Server logs record that requests happened and whether they failed, not your messages, the coach&apos;s replies, or your workout data. Web request logs kept by the hosting provider can include your account ID if you use app version 3.0.1 or older. You can delete an individual chat from the menu on the chat screen. Weekly digests can only be deleted by deleting all your data (see below), or you can email me and I&apos;ll remove them.</p>
 
             <Sub className="text-sm font-semibold text-text-primary mt-4">Turning it off</Sub>
-            <p>You can turn AI off at any time in Settings, which locks the chat screen. It doesn&apos;t delete your chat history or the API key stored on my server, and the Weekly Digest screen can still send data to your provider if you tap Generate. To cut off access completely, delete your data or revoke the key with your provider.</p>
+            <p>You can turn AI off at any time in Settings, which locks the chat screen. From version 3.0.2, it also stops the Weekly Digest screen from generating, so the app sends nothing to your provider. In version 3.0.1 and older, the Weekly Digest screen can still send data to your provider if you tap Generate. Turning AI off doesn&apos;t delete your chat history or the API key stored on my server. To cut off access completely, delete your data or revoke the key with your provider.</p>
           </div>
 
           <div className="space-y-3">

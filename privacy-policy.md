@@ -20,7 +20,7 @@ This app is for people aged 13 and older. If you're under 13, please don't use i
 
 Everything you log — workouts, goals, streaks, charts, notes — is saved on your device. It isn't uploaded to my server unless you turn on Cloud Sync.
 
-Streak reminders and weekly digest reminders are scheduled entirely on your device. No server is involved.
+Streak reminders and weekly digest reminders are scheduled entirely on your device. No server is involved. From version 3.0.2, the digest reminder is only scheduled while AI is on.
 
 The social sharing and export features work the same way: they create an image or a file on your device. It goes nowhere unless you choose to send it yourself. Once you share it via WhatsApp, email, or any other app, what happens to it is up to that app, not this one.
 
@@ -42,7 +42,7 @@ If you turn on Cloud Sync, a copy of the following is uploaded to my server:
 
 Syncing happens when you turn it on, when you open the app, and when you tap Sync Now. It's currently one-way: the app uploads a copy but doesn't download it back onto a new phone.
 
-**Heads up:** turning Cloud Sync off stops new uploads, but it does **not** delete what's already on the server. Deleting a single workout, chart, or rest day on your phone doesn't remove the server copy either. To delete it, see "Deleting your data" below.
+**Heads up:** turning Cloud Sync off stops syncing, but it does **not** delete what's already on the server. From version 3.0.2, when you delete a workout, chart, or rest day on your phone, its server copy is removed the next time a sync succeeds. If you're offline or Cloud Sync is off, the app remembers the deletion and applies it when sync runs again. Version 3.0.1 and older don't remove server copies, and updating doesn't remove copies of things you had already deleted. Anything the AI Coach already looked up stays in your chat history. To delete everything, see "Deleting your data" below.
 
 ## **Where is it stored?**
 
@@ -52,7 +52,7 @@ Your account and synced data are stored on servers hosted by Vercel and NeonDB. 
 
 The AI Coach gives you personalized coaching, chat, and weekly digests based on your workout history. You pick the AI provider and supply your own API key: **Claude** (Anthropic), **ChatGPT** (OpenAI), **Gemini** (Google), **Grok** (xAI), or **Groq**.
 
-When you turn AI on from Settings or the AI tab, you're told your training data will be sent to the provider you select, and you have to agree. You can also switch it on while creating your account.
+When you turn AI on from Settings, the AI tab, or (from version 3.0.2) the Weekly Digest screen, you're told your training data will be sent to the provider you select, and you have to agree. You can also switch it on while creating your account.
 
 ## **Your API key**
 
@@ -78,7 +78,7 @@ Your conversations (including the data the coach looked up) and your weekly dige
 
 ## **Turning it off**
 
-You can turn AI off at any time in Settings, which locks the chat screen. It doesn't delete your chat history or the API key stored on my server, and the Weekly Digest screen can still send data to your provider if you tap Generate. To cut off access completely, delete your data or revoke the key with your provider.
+You can turn AI off at any time in Settings, which locks the chat screen. From version 3.0.2, it also stops the Weekly Digest screen from generating, so the app sends nothing to your provider. In version 3.0.1 and older, the Weekly Digest screen can still send data to your provider if you tap Generate. Turning AI off doesn't delete your chat history or the API key stored on my server. To cut off access completely, delete your data or revoke the key with your provider.
 
 # **7\. Reporting AI replies**
 
