@@ -56,7 +56,7 @@ When you turn AI on from Settings or the AI tab, you're told your training data 
 
 ## **Your API key**
 
-Your key is saved on your phone, and it is also sent to my server and stored in my database so the server can call your provider for you. This happens when you save it, **even if Cloud Sync is off**, along with your name, email, and chosen model. The app doesn't add extra encryption to the key in storage, either on your phone or on the server, and as the person running the server I can technically access it. I recommend using a separate key with a spending limit, which you can revoke at your provider at any time.
+Your key is saved on your phone, and it is also sent to my server and stored in my database so the server can call your provider for you. This happens when you save it, **even if Cloud Sync is off**, along with your name, email, and chosen model. It is encrypted in my database. The app doesn't add extra encryption to the copy on your phone, and as the person running the server I can technically access your key. I recommend using a separate key with a spending limit, which you can revoke at your provider at any time.
 
 ## **What reaches my server?**
 
