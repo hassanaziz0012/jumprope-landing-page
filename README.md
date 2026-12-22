@@ -24,7 +24,7 @@ A premium, dark-themed landing page for the **Jumprope Tracker** app.
 
 ## 📦 Deployment
 
-Hosted on Cloudflare Workers (free plan) at https://jumprope.hassandev.me as a fully static site: `next build` exports plain files to `out/` (`output: "export"`), image sizes are prebuilt by `scripts/build-images.ts`, each page's Markdown copy is written by `scripts/export-markdown.ts`, and Cloudflare serves it all as static assets with no Worker code, so there are no request or CPU limits to hit. Config lives in `wrangler.jsonc`.
+Hosted on Cloudflare Workers (free plan) at https://jumprope.hassandev.me as a fully static site: `next build` exports plain files to `out/` (`output: "export"`), image sizes are prebuilt by `scripts/build-images.ts`, each page's Markdown copy is written by `scripts/export-markdown.ts`, and Cloudflare serves it all as static assets. The one exception is `/download/apk` (`worker/index.ts`), which redirects to the APK of the app's latest GitHub release, so a new release needs no change or redeploy here. Config lives in `wrangler.jsonc`.
 
 Deploying needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the environment:
 

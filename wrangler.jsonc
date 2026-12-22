@@ -2,9 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "jumprope-landing-page",
   "compatibility_date": "2026-11-01",
-  // Static assets only (no Worker script): the static export in out/ is served as plain files, which don't count
-  // against the Workers free plan's request or CPU limits.
+  // The static export in out/ is served as plain files, which don't count against the Workers free plan's request or
+  // CPU limits. The Worker script only runs for the paths in run_worker_first.
+  "main": "worker/index.ts",
   "assets": {
+    "run_worker_first": ["/download/apk"],
     "directory": "out",
     "not_found_handling": "404-page"
   },
