@@ -1,6 +1,6 @@
-import { GITHUB_REPO_URL } from "../constants";
+import { GITHUB_REPO_URL, SITE_URL } from "../constants";
 
-export const SITE_URL = "https://jumprope.hassandev.me";
+export { SITE_URL };
 export const SITE_NAME = "Jumprope Tracker";
 export const HOME_TITLE = "Jumprope Tracker — Your Jump Rope Journey, Beautifully Tracked";
 export const SITE_DESCRIPTION =
