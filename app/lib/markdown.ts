@@ -46,10 +46,10 @@ const siteLinks = linkList([
 
 function downloadSection(): string {
   const lines = [
-    `- **Android (APK):** ${downloadLinks.apk}`,
     downloadLinks.google
       ? `- **Google Play:** ${downloadLinks.google}`
       : "- **Google Play:** coming soon",
+    `- **Android (APK):** ${downloadLinks.apk}`,
     downloadLinks.ipa ? `- **iOS (IPA):** ${downloadLinks.ipa}` : "- **iOS (IPA):** coming soon",
     `- **Source code:** ${GITHUB_REPO_URL}`,
   ];
@@ -310,7 +310,7 @@ export function llmsTxt(): string {
   return md([
     `# ${SITE_NAME}`,
     "",
-    "> A free, offline-first, open-source mobile app for logging jump rope workouts, building daily streaks, and hitting training goals. Built by independent developer Hassan Aziz. Android today (direct APK download); Google Play and iOS are coming soon.",
+    "> A free, offline-first, open-source mobile app for logging jump rope workouts, building daily streaks, and hitting training goals. Built by independent developer Hassan Aziz. Available for Android on Google Play or as a direct APK download; iOS is coming soon.",
     "",
     "Workouts are logged manually: duration, total skips, skips per minute (calculated), trips/misses, calories, heart rate, and notes. On top of the log, the app has daily and weekly goals, consecutive-day streaks with rest days, custom charts, achievement badges, shareable progress cards, CSV/JSON export, and an optional AI training coach that works with Claude, ChatGPT, Gemini, Grok, or Groq using the user's own API key. A free account is required. Workouts are stored on the device and uploaded only if the user turns on Cloud Sync. There are no in-app purchases or subscriptions.",
     "",
@@ -329,7 +329,7 @@ export function llmsTxt(): string {
     "",
     "- Automatic skip counting from phone sensors, a smart rope, or a wearable (logging is manual)",
     "- A general multi-sport tracker for running, cycling, or gym workouts",
-    "- An install from the iOS App Store or Google Play today (both are coming soon)",
+    "- An iOS app today (coming soon)",
     "",
     "## How agents should use this site",
     "",

@@ -127,7 +127,7 @@ export const faqs = [
   {
     question: "What platforms does Jumprope Tracker support?",
     answer:
-      "Jumprope Tracker is available for Android (via Google Play or direct APK) and iOS (IPA). It's built with React Native, so it runs natively on both platforms.",
+      "Jumprope Tracker is available for Android, on Google Play or as a direct APK download. iOS is coming soon.",
   },
   {
     question: "Can I export my workout data?",

@@ -6,18 +6,18 @@ import { downloadLinks } from "../constants";
 
 const options = [
   {
-    key: "apk" as const,
-    icon: "📦",
-    label: "APK Direct Downloads",
-    description: "Android — manual install",
-    tag: null,
-  },
-  {
     key: "google" as const,
     icon: "🤖",
     label: "Google Play Store",
     description: "Download from the Play Store",
     tag: "recommended",
+  },
+  {
+    key: "apk" as const,
+    icon: "📦",
+    label: "APK Direct Downloads",
+    description: "Android — manual install",
+    tag: null,
   },
   {
     key: "ipa" as const,
