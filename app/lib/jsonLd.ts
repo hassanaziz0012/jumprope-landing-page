@@ -1,4 +1,4 @@
-import { GITHUB_REPO_URL } from "../constants";
+import { downloadLinks, GITHUB_REPO_URL } from "../constants";
 import { trackables } from "../content";
 import {
   AUTHOR,
@@ -54,6 +54,7 @@ export function homeJsonLd() {
         applicationCategory: "HealthApplication",
         applicationSubCategory: "Jump rope workout tracker",
         operatingSystem: "Android",
+        installUrl: downloadLinks.google,
         image: absoluteUrl(OG_IMAGE.url),
         screenshot: absoluteUrl(OG_IMAGE.url),
         featureList: trackables.map((t) => t.label),
